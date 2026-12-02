@@ -459,7 +459,7 @@ public static class AdaptationEndpoints
         var lockOk = !string.IsNullOrWhiteSpace(performanceLock);
         // One line per sign-off with the project it landed on (the UI suite reads this to tell a
         // "sign-off went to project A, shot plan ran on project B" race from a real extraction failure).
-        await Console.Error.WriteLineAsync($"[sign-off] {id}: extract ok={cast.Ok} lock={(lockOk ? "yes" : "missing")} user={user.UserId} cast={System.Text.Json.JsonSerializer.Serialize(cast)}");
+        await Console.Error.WriteLineAsync($"[sign-off] {id}: extract ok={cast.Ok} lock={(lockOk ? "yes" : "missing")} user={user.UserId} cast={System.Text.Json.JsonSerializer.Serialize(cast)}".AsMemory(), ct);
 
         // The Screenplay page treats HTTP 200 / ok:true as approved and navigates onward.
         // It does not read cast.ok. Fail closed here — do not invent a performance lock,
@@ -540,7 +540,7 @@ public static class AdaptationEndpoints
             // Visible skip: an unconfigured chat client at sign-off is the one path that leaves a
             // project with an approved screenplay and no cast (seen intermittently in UI runs while
             // the per-project config write is still in flight). Say so instead of returning nothing.
-            await Console.Error.WriteLineAsync($"[sign-off] {id}: cast extraction skipped — chat client not configured");
+            await Console.Error.WriteLineAsync($"[sign-off] {id}: cast extraction skipped — chat client not configured".AsMemory(), ct);
             return new SignOffCastResult(
                 Ok: false,
                 Skipped: "chat_not_configured",
