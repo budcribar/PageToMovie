@@ -92,7 +92,7 @@ public static partial class SceneClipEndpoints
         await File.WriteAllTextAsync(dest, body, ct);
         DeleteStrayClientSidecarMarkers(videoDir, scene, clip);
         store.InvalidateSceneListCache(id);
-        await Console.Error.WriteLineAsync($"[sidecar] restored {id} S{scene:D2}C{clip:D2} from the browser's media folder");
+        await Console.Error.WriteLineAsync($"[sidecar] restored {id} S{scene:D2}C{clip:D2} from the browser's media folder".AsMemory(), ct);
         return Results.Ok(new { ok = true, restored = true });
     }
 

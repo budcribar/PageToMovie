@@ -163,7 +163,7 @@ public sealed class ProjectArchiveService
                     hasScreenplayMax: share.HasMax,
                     hasScreenplayIndex: share.HasIndex,
                     indexSceneCards: share.SceneCards),
-                JsonOpts));
+                JsonOpts).AsMemory(), ct);
         }
 
         // ZipArchiveMode.Create does not support GetEntry — track names ourselves.

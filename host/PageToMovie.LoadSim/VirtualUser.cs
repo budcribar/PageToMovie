@@ -80,7 +80,7 @@ public sealed class VirtualUser
             catch (Exception ex)
             {
                 _metrics.Record(action, -1, 0);
-                await Console.Error.WriteLineAsync($"[{_userId}] {action}: {ex.Message}");
+                await Console.Error.WriteLineAsync($"[{_userId}] {action}: {ex.Message}".AsMemory(), ct);
             }
         }
     }
