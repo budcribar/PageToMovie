@@ -164,11 +164,14 @@ public class ConfigurationStudioCoverageTests
             row.ProviderId);
 
         var models = host.Coverage.ModelsForCoverage("transcription");
-        Assert.Equal(2, models.Count);
+        Assert.Equal(3, models.Count);
         Assert.Contains(models, m =>
-            string.Equals(m.ProviderId, "elevenlabs", StringComparison.OrdinalIgnoreCase));
+            string.Equals(m.Id, "scribe_v1", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(models, m =>
+            string.Equals(m.Id, "scribe_v3", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(models, m =>
             string.Equals(m.ProviderId, "grok", StringComparison.OrdinalIgnoreCase));
+        Assert.Equal("scribe_v1", host.Coverage._transcriptionModel);
         Assert.DoesNotContain(models, m =>
             string.Equals(m.Id, "none", StringComparison.OrdinalIgnoreCase));
     }

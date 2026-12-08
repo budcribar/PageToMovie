@@ -360,15 +360,15 @@
       ],
       "enabled": true,
       "maxInputTokens": 1050000,
-      "inputCostPerMillionTokens": 4.0,
-      "outputCostPerMillionTokens": 20.0,
-      "notes": "Replaces gpt-4o. Official alias gpt-5.6 resolves to Sol. Reasoning-family model; rejects non-default temperature (GrokChatClient self-heals by retrying without it). Context 1,050,000. Long-context surcharge above 272K tokens: $8 input / $30 output per 1M. One of three gpt-5.6 variants (sol/terra/luna); no plain gpt-5.6 model id.",
+      "inputCostPerMillionTokens": 5.0,
+      "outputCostPerMillionTokens": 30.0,
+      "notes": "Replaces gpt-4o. Official alias gpt-5.6 resolves to Sol. Reasoning-family model; rejects non-default temperature (GrokChatClient self-heals by retrying without it). Context 1,050,000. Promo $4 input / $20 output per 1M through 2026-11-21 has ended. Current standard short-context rates are $5 input / $30 output per 1M. Long-context above 272K input tokens: $10 input / $45 output per 1M. One of three gpt-5.6 variants (sol/terra/luna); no plain gpt-5.6 model id.",
       "providerId": "openai",
       "providerLabel": "OpenAI",
       "maxOutputTokens": 128000,
-      "pricingNotes": "OpenAI list price 2026-08-21: $4.00 / $20.00 per 1M tokens short-context (promo at least through 2026-11-21). Long-context >272K: $8 / $30 per 1M. developers.openai.com/api/docs/pricing and developers.openai.com/api/docs/models/gpt-5.6-sol.",
-      "lastVerifiedAt": "2026-08-24",
-      "pricingLastReviewedAt": "2026-08-24"
+      "pricingNotes": "OpenAI list price reviewed 2026-12-08 at developers.openai.com/api/docs/pricing and developers.openai.com/api/docs/models/gpt-5.6-sol. Promo $4.00 / $20.00 per 1M short-context through 2026-11-21 has ended. Current standard short-context rates are $5.00 input / $30.00 output per 1M (cached input $0.50 per 1M). Long-context >272K input tokens: $10.00 input / $45.00 output per 1M.",
+      "lastVerifiedAt": "2026-12-08",
+      "pricingLastReviewedAt": "2026-12-08"
     },
     {
       "id": "gpt-5.6-terra",
@@ -2658,12 +2658,12 @@
       "supportsVideoContinue": false,
       "supportsReferenceImages": false,
       "supportsVideoReview": true,
-      "notes": "GA 2026-10-13. Flagship successor above gemini-3.1-pro-preview. Wired via GeminiChatClient. Intro $2/$10 per 1M ended 2026-11-30; current price is $4/$20. 1M unified context; thinking low/medium/high (default medium). Inputs text/image/video/audio/PDF, output text. Not on Free tier or Google AI Pro. Implicit caching only; explicit context caching is not supported. GeminiChatClient sends thinkingConfig.thinkingLevel of low, medium, or high only when a reasoning effort is set (never thinking_budget or MINIMAL) and always sends temperature, which Argon ignores rather than rejecting. No explicit context cache is requested. Sources: https://ai.google.dev/gemini-api/docs/changelog , https://ai.google.dev/gemini-api/docs/models/gemini-4-argon , https://ai.google.dev/gemini-api/docs/latest-model , https://ai.google.dev/gemini-api/docs/pricing , https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon .",
+      "notes": "GA 2026-10-13. Flagship successor above gemini-3.1-pro-preview. Wired via GeminiChatClient. Intro $2/$10 per 1M ended 2026-11-30; current price is $4/$20. 1M unified context; thinking low/medium/high (default medium). Inputs text/image/video/audio/PDF, output text. Not on Free tier or Google AI Pro. Implicit caching only; explicit context caching is not supported. GeminiChatClient sends thinkingConfig.thinkingLevel of low, medium, or high only when a reasoning effort is set (never thinking_budget or MINIMAL) and always sends temperature, which Argon ignores rather than rejecting. No explicit context cache is requested. Google deprecated gemini-4-argon on 2026-12-01. Starting 2026-12-15 it will no longer be available to select in Google AI Studio, and API requests to gemini-4-argon automatically route to gemini-4-carbon at the same $4/$20 rates. This row stays enabled so existing projects keep resolving argon until Bud decides otherwise. Sources: https://ai.google.dev/gemini-api/docs/changelog , https://ai.google.dev/gemini-api/docs/models/gemini-4-argon , https://ai.google.dev/gemini-api/docs/latest-model , https://ai.google.dev/gemini-api/docs/pricing , https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon .",
       "providerId": "gemini",
       "providerLabel": "Google",
-      "pricingNotes": "Reviewed 2026-12-01. https://ai.google.dev/gemini-api/docs/pricing , https://ai.google.dev/gemini-api/docs/models/gemini-4-argon : standard paid intro $2 in / $10 out per 1M ended 2026-11-30 (output includes thinking tokens); current price is $4 / $20 starting 2026-12-01. Context caching $0.20 from 2026-12-01 (implicit caching only; explicit context caching is not supported). Not on the free tier. Catalog cost fields store the current rates. Context 1,048,576. Synchronous max output 65,536.",
-      "lastVerifiedAt": "2026-12-01",
-      "pricingLastReviewedAt": "2026-12-01"
+      "pricingNotes": "Reviewed 2026-12-08. https://ai.google.dev/gemini-api/docs/pricing , https://ai.google.dev/gemini-api/docs/models/gemini-4-argon : standard paid intro $2 in / $10 out per 1M ended 2026-11-30 (output includes thinking tokens); current price is $4 / $20 starting 2026-12-01. Context caching $0.20 from 2026-12-01 (implicit caching only; explicit context caching is not supported). Not on the free tier. Catalog cost fields store the current rates. Context 1,048,576. Synchronous max output 65,536. Google deprecated gemini-4-argon on 2026-12-01 (https://ai.google.dev/gemini-api/docs/changelog). Starting 2026-12-15, API requests automatically route to gemini-4-carbon at the same $4 / $20 rates. Price numbers are unchanged. This row stays enabled so existing projects keep resolving argon until Bud decides otherwise.",
+      "lastVerifiedAt": "2026-12-08",
+      "pricingLastReviewedAt": "2026-12-08"
     },
     {
       "id": "gemini-4-carbon",
@@ -3160,12 +3160,12 @@
       "supportsVideoContinue": false,
       "supportsReferenceImages": false,
       "supportsVideoReview": true,
-      "notes": "Same id as chat sibling (Chat\u2194Vision overlap). Wired for clip/frame review via MultiProviderVisionClient (OCR/cast-classify stay Grok-only). Intro $2/$10 per 1M ended 2026-11-30; current price is $4/$20. Implicit caching only; explicit context caching is not supported. CompleteWithImagesAsync sends temperature only (Argon ignores it) and does not send thinking_budget, thinkingLevel MINIMAL, or an explicit context cache. Sources: https://ai.google.dev/gemini-api/docs/changelog , https://ai.google.dev/gemini-api/docs/models/gemini-4-argon , https://ai.google.dev/gemini-api/docs/latest-model , https://ai.google.dev/gemini-api/docs/pricing , https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon .",
+      "notes": "Same id as chat sibling (Chat\u2194Vision overlap). Wired for clip/frame review via MultiProviderVisionClient (OCR/cast-classify stay Grok-only). Intro $2/$10 per 1M ended 2026-11-30; current price is $4/$20. Implicit caching only; explicit context caching is not supported. CompleteWithImagesAsync sends temperature only (Argon ignores it) and does not send thinking_budget, thinkingLevel MINIMAL, or an explicit context cache. Google deprecated gemini-4-argon on 2026-12-01. Starting 2026-12-15 it will no longer be available to select in Google AI Studio, and API requests to gemini-4-argon automatically route to gemini-4-carbon at the same $4/$20 rates. This row stays enabled so existing projects keep resolving argon until Bud decides otherwise. Sources: https://ai.google.dev/gemini-api/docs/changelog , https://ai.google.dev/gemini-api/docs/models/gemini-4-argon , https://ai.google.dev/gemini-api/docs/latest-model , https://ai.google.dev/gemini-api/docs/pricing , https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon .",
       "providerId": "gemini",
       "providerLabel": "Google",
-      "pricingNotes": "Same token rates as chat sibling (reviewed 2026-12-01). https://ai.google.dev/gemini-api/docs/pricing , https://ai.google.dev/gemini-api/docs/models/gemini-4-argon : intro $2 in / $10 out per 1M ended 2026-11-30 (output includes thinking); current price is $4 / $20 starting 2026-12-01. Context caching $0.20 from 2026-12-01 (implicit caching only; explicit context caching is not supported). Not on the free tier. Catalog cost fields store the current rates. Context 1,048,576. Synchronous max output 65,536.",
-      "lastVerifiedAt": "2026-12-01",
-      "pricingLastReviewedAt": "2026-12-01"
+      "pricingNotes": "Same token rates as chat sibling (reviewed 2026-12-08). https://ai.google.dev/gemini-api/docs/pricing , https://ai.google.dev/gemini-api/docs/models/gemini-4-argon : intro $2 in / $10 out per 1M ended 2026-11-30 (output includes thinking); current price is $4 / $20 starting 2026-12-01. Context caching $0.20 from 2026-12-01 (implicit caching only; explicit context caching is not supported). Not on the free tier. Catalog cost fields store the current rates. Context 1,048,576. Synchronous max output 65,536. Google deprecated gemini-4-argon on 2026-12-01 (https://ai.google.dev/gemini-api/docs/changelog). Starting 2026-12-15, API requests automatically route to gemini-4-carbon at the same $4 / $20 rates. Price numbers are unchanged. This row stays enabled so existing projects keep resolving argon until Bud decides otherwise.",
+      "lastVerifiedAt": "2026-12-08",
+      "pricingLastReviewedAt": "2026-12-08"
     },
     {
       "id": "gemini-4-carbon",
@@ -3859,6 +3859,28 @@
       "pricingNotes": "https://elevenlabs.io/pricing/api (reviewed 2026-10-14) lists Scribe v2 batch at $0.22 per hour. This row keeps model id scribe_v1, the id the product already sends; that page does not publish a separate scribe_v1 rate, so costPerHourUsd is left unset.",
       "lastVerifiedAt": "2026-10-14",
       "pricingLastReviewedAt": "2026-10-14"
+    },
+    {
+      "id": "scribe_v3",
+      "displayName": "ElevenLabs Scribe v3",
+      "capability": "Transcription",
+      "provider": "ElevenLabs",
+      "apiBase": "https://api.elevenlabs.io/v1",
+      "endpointPath": "speech-to-text",
+      "requiredEnvKeys": [
+        "ElevenLabs_API_KEY"
+      ],
+      "enabled": true,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "costPerHourUsd": 0.20,
+      "notes": "GA recorded-audio speech-to-text successor to Scribe v2. Official model id scribe_v3. Word-level timestamps. 90+ languages. Speaker diarization. Added as a selectable transcription option; transcription default remains scribe_v1.",
+      "providerId": "elevenlabs",
+      "providerLabel": "ElevenLabs",
+      "pricingNotes": "https://elevenlabs.io/pricing/api reviewed 2026-12-08: Scribe v3 $0.20 per hour.",
+      "lastVerifiedAt": "2026-12-08",
+      "pricingLastReviewedAt": "2026-12-08"
     },
     {
       "id": "grok-voice-transcribe-2.0",
