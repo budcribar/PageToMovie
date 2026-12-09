@@ -1893,6 +1893,47 @@
       "defaultAspectRatio": "1:1"
     },
     {
+      "id": "gemini-nano-banana-3",
+      "displayName": "Gemini Nano Banana 3",
+      "capability": "Image",
+      "provider": "Google",
+      "apiBase": "https://generativelanguage.googleapis.com/v1beta",
+      "endpointPath": "models/gemini-nano-banana-3:generateContent",
+      "requiredEnvKeys": [
+        "GEMINI_API_KEY"
+      ],
+      "enabled": true,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": true,
+      "supportsVideoReview": false,
+      "imageCostPerImage": 0.0336,
+      "maxReferenceImages": 14,
+      "notes": "Wired via GeminiImageClient. GA 2026-12-08 (Gemini API release notes, ai.google.dev/gemini-api/docs/changelog). Successor-generation to gemini-nano-banana-2.1, which stays enabled with no announced shutdown date. Image-generation guide: use Nano Banana 3 for new projects. Inputs text, image, and video; output image and text. Input token limit 131072; output 65536. Thinking levels minimal, medium (default), and high. Grounding with Google Search supported. Batch API supported. Paid tier only. Resolutions 1K (default), 2K, 4K, and 8K, including direct upsampling to 2K/4K/8K. Supports up to 14 reference images. Key features: native alpha transparency (RGBA PNG), layer decomposition, object segmentation, promptable dense visual perception, layered SVG generation, and hard mask-based editing. Aspect ratios from ai.google.dev/gemini-api/docs/image-generation (Nano Banana 3 resolution table): 1:1, 1:4, 1:8, 2:3, 3:2, 3:4, 4:1, 4:3, 4:5, 5:4, 8:1, 9:16, 16:9, 21:9. Default 1:1. GeminiImageClient sends the caller's aspect string, not this catalog list.",
+      "providerId": "gemini",
+      "providerLabel": "Google",
+      "maxPromptLength": 4000,
+      "pricingNotes": "ai.google.dev/gemini-api/docs/pricing and ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3, reviewed 2026-12-09, paid Standard: input $1.50 per 1M tokens (text/image/video); text and thinking output $7.50 per 1M; image output $30 per 1M tokens. Equivalent $0.0336 per 1K image (1120 tokens), $0.0504 per 2K (1680 tokens), $0.113 per 4K (3780 tokens), $0.3402 per 8K (11340 tokens). Batch is half: input $0.75, text output $3.75, image output $15 per 1M ($0.0168 / $0.0252 / $0.0567 / $0.1701). imageCostPerImage=0.0336 is the official 1K list equivalent. Paid tier only; free tier not available.",
+      "lastVerifiedAt": "2026-12-09",
+      "pricingLastReviewedAt": "2026-12-09",
+      "supportedAspectRatios": [
+        "1:1",
+        "1:4",
+        "1:8",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:1",
+        "4:3",
+        "4:5",
+        "5:4",
+        "8:1",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "defaultAspectRatio": "1:1"
+    },
+    {
       "id": "gemini-3.1-flash-lite-image",
       "displayName": "Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite)",
       "capability": "Image",
