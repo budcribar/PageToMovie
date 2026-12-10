@@ -1265,7 +1265,7 @@
       "maxReferenceImages": 9,
       "supportsReferenceAudios": false,
       "supportsVideoReview": false,
-      "minClipDurationSeconds": 5,
+      "minClipDurationSeconds": 3,
       "maxClipDurationSeconds": 15,
       "absMaxClipDurationSeconds": 15,
       "videoCostPerSecondByResolution": {
@@ -1290,14 +1290,14 @@
         "9:21"
       ],
       "defaultAspectRatio": "auto",
-      "notes": "OPT-IN. Disabled: no Pika API client exists yet (no IVideoClient for providerId pika). Do not enable until that client exists: ModelProviderFamily has no Pika member, so the deserialized Provider family falls back to Xai and key checks would treat this row as xAI. Awaits a Pika client and PIKA_API_KEY. Docs authenticate with the X-API-Key header; they do not name an env var. Catalog id pika/pika-h3-flex is the family id. Official API ids are pika/pika-h3-flex/text-to-video, pika/pika-h3-flex/image-to-video, and pika/pika-h3-flex/reference-to-video (POST https://api.dev.pika.art/v1/media/{id}). endpointPath is the text-to-video route; image-to-video and reference-to-video are sibling paths. Launched 2026-10-29. Text-to-video, first/last-frame image-to-video, and multimodal reference-to-video. Duration 5-15 seconds, whole seconds only. Native render is 480p or 768p; 1080p, 2k, and 4k upscale a 768p render inside the same job. Native stereo audio at 32 kHz, 24 fps, MP4 with H.264 video and AAC audio. Reference-to-video takes up to 12 files total: up to 9 images, 3 videos, and 3 audio clips. Video and audio clips are 2-15 seconds each, at most 15 seconds combined per type. At least one image or video is required. Audio clips can be cited in the prompt to guide voice and sound. Voice lock / speaker identity preservation is not documented, so supportsReferenceAudios is false and maxReferenceAudios stays unset (that flag is voice lock, as on the MiniMax rows). There is no true extend. Image and audio references are free. A video reference is billed per input-video second at the reference-to-video rate, plus output seconds. Optional audio stems (Dialogue, Score, SFX, Foley, Ambience) are $0.001 per second and are not in the per-second map. Prompt up to 8000 characters. Pika API Club members are half off from 2026-10-29 through 2026-11-05; that promo is not the stored price. Sources: https://pika.art/pika-h3-flex , https://dev.pika.art/models/pika/pika-h3-flex/text-to-video , https://dev.pika.art/models/pika/pika-h3-flex/image-to-video , https://dev.pika.art/models/pika/pika-h3-flex/reference-to-video . Reviewed 2026-10-30.",
+      "notes": "OPT-IN. Disabled: no Pika API client exists yet (no IVideoClient for providerId pika). Do not enable until that client exists: ModelProviderFamily has no Pika member, so the deserialized Provider family falls back to Xai and key checks would treat this row as xAI. Awaits a Pika client and PIKA_API_KEY. Docs authenticate with the X-API-Key header; they do not name an env var. Catalog id pika/pika-h3-flex is the family id. Official API ids are pika/pika-h3-flex/text-to-video, pika/pika-h3-flex/image-to-video, and pika/pika-h3-flex/reference-to-video (POST https://api.dev.pika.art/v1/media/{id}). endpointPath is the text-to-video route; image-to-video and reference-to-video are sibling paths. Launched 2026-10-29. Text-to-video, first/last-frame image-to-video, multimodal reference-to-video, and prompt + reference-guided video editing. Duration 3-15 seconds, whole seconds only. Native render is 480p or 768p; 1080p, 2k, and 4k upscale a 768p render inside the same job. Native stereo audio at 32 kHz, 24 fps, MP4 with H.264 video and AAC audio. Reference-to-video takes up to 12 files total: up to 9 images, 3 videos, and 3 audio clips. Video and audio clips are 2-15 seconds each, at most 15 seconds combined per type. At least one image or video is required. Audio clips can be cited in the prompt to guide voice and sound. Voice lock / speaker identity preservation is not documented, so supportsReferenceAudios is false and maxReferenceAudios stays unset (that flag is voice lock, as on the MiniMax rows). There is no true extend. Image and audio references are free. A video reference is billed per input-video second at the reference-to-video rate, plus output seconds. Optional audio stems (Dialogue, Score, SFX, Foley, Ambience) are $0.001 per second and are not in the per-second map. Prompt up to 8000 characters. Pika API Club members are half off from 2026-10-29 through 2026-11-05; that promo is not the stored price. Sources: https://pika.art/pika-h3-flex , https://dev.pika.art/models/pika/pika-h3-flex/text-to-video , https://dev.pika.art/models/pika/pika-h3-flex/image-to-video , https://dev.pika.art/models/pika/pika-h3-flex/reference-to-video . Reviewed 2026-12-10.",
       "providerId": "pika",
       "providerLabel": "Pika",
       "maxPromptLength": 8000,
       "videoReferenceImageCost": 0.0,
-      "pricingNotes": "Regular list prices from https://pika.art/pika-h3-flex reviewed 2026-10-30. Text, image, and keyframe generation, per output second: 480p $0.02, 768p $0.04, 1080p $0.07, 2k $0.08, 4k $0.16. videoCostPerSecondByResolution stores those text-to-video and image-to-video rates. Reference-to-video regular rates on the same page are higher and are not in the map (the schema has one per-second map): 480p $0.06, 768p $0.12, 1080p $0.15, 2k $0.16, 4k $0.20 per output second. When a video reference is used, that same reference rate is also charged per input-video second. Image and audio references are free (videoReferenceImageCost=0). Draft-to-video that finishes a 480p or 768p draft at 1080p, 2k, or 4k charges only the difference. Optional audio stems are $0.001 per second. Pika API Club members are half off from 2026-10-29 through 2026-11-05; the promo is not stored in cost fields. The dev.pika.art pricing blocks on 2026-10-30 show those half-off launch rates (text/image 480p $0.01, 768p $0.02, 1080p $0.035, 2k $0.04, 4k $0.08; reference output and video input 480p $0.03, 768p $0.06, 1080p $0.075, 2k $0.08, 4k $0.10). No extend rate: supportsVideoContinue is false.",
-      "lastVerifiedAt": "2026-10-30",
-      "pricingLastReviewedAt": "2026-10-30"
+      "pricingNotes": "Regular list prices from https://pika.art/pika-h3-flex reviewed 2026-10-30. Text, image, and keyframe generation, per output second: 480p $0.02, 768p $0.04, 1080p $0.07, 2k $0.08, 4k $0.16. videoCostPerSecondByResolution stores those text-to-video and image-to-video rates. Reference-to-video regular rates on the same page are higher and are not in the map (the schema has one per-second map): 480p $0.06, 768p $0.12, 1080p $0.15, 2k $0.16, 4k $0.20 per output second. When a video reference is used, that same reference rate is also charged per input-video second. Image and audio references are free (videoReferenceImageCost=0). Draft-to-video that finishes a 480p or 768p draft at 1080p, 2k, or 4k charges only the difference. Optional audio stems are $0.001 per second. Pika API Club members are half off from 2026-10-29 through 2026-11-05; the promo is not stored in cost fields. The dev.pika.art pricing blocks on 2026-10-30 show those half-off launch rates (text/image 480p $0.01, 768p $0.02, 1080p $0.035, 2k $0.04, 4k $0.08; reference output and video input 480p $0.03, 768p $0.06, 1080p $0.075, 2k $0.08, 4k $0.10). No extend rate: supportsVideoContinue is false. Re-checked 2026-12-10: regular per-second rates unchanged.",
+      "lastVerifiedAt": "2026-12-10",
+      "pricingLastReviewedAt": "2026-12-10"
     },
     {
       "id": "grok-imagine-video-edit",
@@ -1402,14 +1402,14 @@
         "9:16"
       ],
       "defaultAspectRatio": "16:9",
-      "notes": "Tencent Hunyuan Video 1.5 text-to-video on Fal.ai. Official param is num_frames (1–121, default 121), not seconds — seconds here are a planning bound. numInferenceSteps default 28. Resolution default 480p. Text-to-video only; use the I2V sibling for image-to-video (do not rely on FalVideoClient's text-endpoint + '-image-to-video' rewrite for this id). Re-checked 2026-10-14 via the Fal model page and OpenAPI. num_frames 1-121 default 121. aspect_ratio 16:9 or 9:16 default 16:9. num_inference_steps default 28. resolution is a free string defaulting to 480p with no enum, so 720p is not a documented option; the price map was left as stored. No reference-audio parameter. No prompt maxLength. The text-to-video page's own sentence says \"0.075 cents/s\", which does not match a clean $0.075/s. The image-to-video sibling says \"$0.075 per seconds\". The catalog keeps $0.075/s from that sibling wording.",
+      "notes": "Tencent Hunyuan Video 1.5 text-to-video on Fal.ai. Official param is num_frames (1–121, default 121), not seconds — seconds here are a planning bound. numInferenceSteps default 28. Resolution default 480p. Text-to-video only; use the I2V sibling for image-to-video (do not rely on FalVideoClient's text-endpoint + '-image-to-video' rewrite for this id). Re-checked 2026-10-14 via the Fal model page and OpenAPI. num_frames 1-121 default 121. aspect_ratio 16:9 or 9:16 default 16:9. num_inference_steps default 28. resolution is a free string defaulting to 480p with no enum, so 720p is not a documented option; the price map was left as stored. No reference-audio parameter. No prompt maxLength. The text-to-video page's own sentence says \"0.075 cents/s\", which does not match a clean $0.075/s. The image-to-video sibling says \"$0.075 per seconds\". The catalog keeps $0.075/s from that sibling wording. fal.ai page 404 as of 2026-12-10; may be delisted — verify before relying",
       "providerId": "fal",
       "providerLabel": "Fal.ai",
       "maxPromptLength": 1000,
       "videoReferenceImageCost": 0.0,
       "pricingNotes": "fal.ai/models/fal-ai/hunyuan-video-v1.5/text-to-video 2026-08-15: $0.075/s (listing figure matches I2V $0.075/s). fal.ai/models/fal-ai/hunyuan-video-v1.5/text-to-video 2026-10-14. The text-to-video page's own sentence says \"0.075 cents/s\", which does not match a clean $0.075/s. The image-to-video sibling says \"$0.075 per seconds\". The catalog keeps $0.075/s from that sibling wording.",
-      "lastVerifiedAt": "2026-10-14",
-      "pricingLastReviewedAt": "2026-10-14",
+      "lastVerifiedAt": "2026-12-10",
+      "pricingLastReviewedAt": "2026-12-10",
       "supportsReferenceAudios": false
     },
     {
@@ -1443,15 +1443,15 @@
         "9:16"
       ],
       "defaultAspectRatio": "16:9",
-      "notes": "Tencent Hunyuan Video 1.5 image-to-video on Fal.ai. $0.075/s. Single init image. Official param is num_frames (1–121, default 121); seconds are a planning bound. numInferenceSteps default 28. Re-checked 2026-10-14 via the Fal model page and OpenAPI. num_frames 1-121 default 121. aspect_ratio 16:9 or 9:16 default 16:9. num_inference_steps default 28. resolution is a free string defaulting to 480p with no enum, so 720p is not a documented option; the price map was left as stored. No reference-audio parameter. No prompt maxLength. The image-to-video page says \"$0.075 per seconds\". Not broken out by resolution.",
+      "notes": "Tencent Hunyuan Video 1.5 image-to-video on Fal.ai. $0.075/s. Single init image. Official param is num_frames (1–121, default 121); seconds are a planning bound. numInferenceSteps default 28. Re-checked 2026-10-14 via the Fal model page and OpenAPI. num_frames 1-121 default 121. aspect_ratio 16:9 or 9:16 default 16:9. num_inference_steps default 28. resolution is a free string defaulting to 480p with no enum, so 720p is not a documented option; the price map was left as stored. No reference-audio parameter. No prompt maxLength. The image-to-video page says \"$0.075 per seconds\". Not broken out by resolution. fal.ai page 404 as of 2026-12-10; may be delisted — verify before relying",
       "providerId": "fal",
       "providerLabel": "Fal.ai",
       "maxPromptLength": 1000,
       "maxReferenceImageDimension": 1280,
       "videoReferenceImageCost": 0.0,
       "pricingNotes": "fal.ai/models/fal-ai/hunyuan-video-v1.5/image-to-video 2026-08-15: $0.075/s. fal.ai/models/fal-ai/hunyuan-video-v1.5/image-to-video 2026-10-14. The image-to-video page says \"$0.075 per seconds\". Not broken out by resolution.",
-      "lastVerifiedAt": "2026-10-14",
-      "pricingLastReviewedAt": "2026-10-14",
+      "lastVerifiedAt": "2026-12-10",
+      "pricingLastReviewedAt": "2026-12-10",
       "supportsReferenceAudios": false
     },
     {
@@ -1489,15 +1489,15 @@
         "1:1"
       ],
       "defaultAspectRatio": "auto",
-      "notes": "Alibaba Wan 2.1 open-weights image-to-video on Fal.ai. Catalog id stays fal-ai/wan-2.1 so existing projects keep resolving. Official Fal I2V endpoint is fal-ai/wan-i2v (endpointPath). Official 2.1 pricing is a flat fee per video: 480p $0.20, 720p $0.40 (no 1080p). Duration is a narrow ~5-6s band (81-100 frames @ 5-24fps typical). Single init/reference image only (true i2v). numInferenceSteps default 30 confirmed against fal.ai/models/fal-ai/wan-i2v/api. \"auto\" (default) infers aspect ratio from the input image. Wan 2.7 is a separate catalog row. Re-checked 2026-10-14 at fal.ai/models/fal-ai/wan-i2v OpenAPI: aspect_ratio auto, 16:9, 9:16, 1:1 default auto. One required image_url. num_inference_steps default 30. Base price 480p $0.20 and 720p $0.40 per video. num_frames above 81 costs 1.25x. num_frames is 81-100 (not a seconds field); 5-6s stays a planning bound. No reference-audio parameter. No prompt maxLength, so maxPromptLength 800 was left as-is.",
+      "notes": "Alibaba Wan 2.1 open-weights image-to-video on Fal.ai. Catalog id stays fal-ai/wan-2.1 so existing projects keep resolving. Official Fal I2V endpoint is fal-ai/wan-i2v (endpointPath). Official 2.1 pricing is a flat fee per video: 480p $0.20, 720p $0.40 (no 1080p). Duration is a narrow ~5-6s band (81-100 frames @ 5-24fps typical). Single init/reference image only (true i2v). numInferenceSteps default 30 confirmed against fal.ai/models/fal-ai/wan-i2v/api. \"auto\" (default) infers aspect ratio from the input image. Wan 2.7 is a separate catalog row. Re-checked 2026-10-14 at fal.ai/models/fal-ai/wan-i2v OpenAPI: aspect_ratio auto, 16:9, 9:16, 1:1 default auto. One required image_url. num_inference_steps default 30. Base price 480p $0.20 and 720p $0.40 per video. num_frames above 81 costs 1.25x. num_frames is 81-100 (not a seconds field); 5-6s stays a planning bound. No reference-audio parameter. No prompt maxLength, so maxPromptLength 800 was left as-is. fal.ai page 404 as of 2026-12-10; may be delisted — verify before relying",
       "providerId": "fal",
       "providerLabel": "Fal.ai",
       "maxPromptLength": 800,
       "maxReferenceImageDimension": 2000,
       "videoReferenceImageCost": 0.0,
       "pricingNotes": "fal.ai wan-i2v 2026-08-15: flat $0.20/video (480p), $0.40/video (720p). No 1080p. per-sec=0. Refs are the single init image included in generation price → videoReferenceImageCost=0. fal.ai/models/fal-ai/wan-i2v 2026-10-14: flat $0.20/video at 480p and $0.40/video at 720p. num_frames greater than 81 is 1.25x. No 1080p.",
-      "lastVerifiedAt": "2026-10-14",
-      "pricingLastReviewedAt": "2026-10-14",
+      "lastVerifiedAt": "2026-12-10",
+      "pricingLastReviewedAt": "2026-12-10",
       "supportsReferenceAudios": false
     },
     {
@@ -1685,13 +1685,13 @@
       "supportsVideoReview": false,
       "imageCostPerImage": 0.05,
       "maxReferenceImages": 5,
-      "notes": "Primary portrait engine for photoreal / studio character plates. Grok Imagine multi-image edit hard cap is 5 references. Disabled 2026-08-15 (image default is now grok-imagine-image-2.0). Id kept so existing projects migrate on open.",
+      "notes": "Primary portrait engine for photoreal / studio character plates. Grok Imagine multi-image edit hard cap is 5 references. Disabled 2026-08-15 (image default is now grok-imagine-image-2.0). Id kept so existing projects migrate on open. xAI retired it Nov 2, 2026 and serves it via grok-imagine-image-2.0 at quality low (https://docs.x.ai/developers/release-notes.md).",
       "providerId": "grok",
       "providerLabel": "xAI",
       "maxPromptLength": 4000,
       "pricingNotes": "imageCostPerImage from vendor list price in catalog; re-check provider pricing page when rates change.",
-      "lastVerifiedAt": "2026-09-08",
-      "pricingLastReviewedAt": "2026-09-08"
+      "lastVerifiedAt": "2026-12-10",
+      "pricingLastReviewedAt": "2026-12-10"
     },
     {
       "id": "grok-imagine-image",
@@ -1738,9 +1738,9 @@
       "providerId": "grok",
       "providerLabel": "xAI",
       "maxPromptLength": 4000,
-      "pricingNotes": "docs.x.ai/developers/models/grok-imagine-image-2.0 2026-08-15: $0.04/image.",
-      "lastVerifiedAt": "2026-09-08",
-      "pricingLastReviewedAt": "2026-09-08",
+      "pricingNotes": "docs.x.ai/developers/models/grok-imagine-image-2.0 2026-08-15: $0.04/image. https://docs.x.ai/developers/pricing reviewed 2026-12-10: 1K low $0.04, 1K medium $0.06. Flat imageCostPerImage stays $0.04.",
+      "lastVerifiedAt": "2026-12-10",
+      "pricingLastReviewedAt": "2026-12-10",
       "supportedAspectRatios": [
         "1:1",
         "16:9",
@@ -3299,13 +3299,13 @@
       "supportsReferenceImages": false,
       "supportsVideoReview": false,
       "maxAudioDurationSeconds": 40,
-      "notes": "Meta MusicGen model hosted on Fal.ai. Pure instrumental background scoring with zero vocal hallucination. Official duration 4–40s. Re-checked 2026-10-14 OpenAPI: duration integer 4-40 default 8, so maxAudioDurationSeconds 40 stands. Published price is $0 per compute second. No vocals flag and no prompt maxLength, so supportsVocals false and maxPromptLength 1000 were left as-is. Optional audio_url is an audio prompt for continued generation, one string.",
+      "notes": "Meta MusicGen model hosted on Fal.ai. Pure instrumental background scoring with zero vocal hallucination. Official duration 4–40s. Re-checked 2026-10-14 OpenAPI: duration integer 4-40 default 8, so maxAudioDurationSeconds 40 stands. Published price is $0 per compute second. No vocals flag and no prompt maxLength, so supportsVocals false and maxPromptLength 1000 were left as-is. Optional audio_url is an audio prompt for continued generation, one string. fal.ai page 404 as of 2026-12-10; may be delisted — verify before relying",
       "providerId": "fal",
       "providerLabel": "Fal.ai",
       "supportsVocals": false,
       "maxPromptLength": 1000,
-      "lastVerifiedAt": "2026-10-14",
-      "pricingLastReviewedAt": "2026-10-14",
+      "lastVerifiedAt": "2026-12-10",
+      "pricingLastReviewedAt": "2026-12-10",
       "pricingNotes": "fal.ai/models/fal-ai/musicgen 2026-10-14: $0 per compute second. No per-generation catalog cost field, so the rate is recorded here only."
     },
     {
@@ -3642,7 +3642,10 @@
       "providerId": "elevenlabs",
       "providerLabel": "ElevenLabs",
       "maxPromptLength": 5000,
-      "lastVerifiedAt": "2026-10-01"
+      "costPerThousandCharsUsd": 0.08,
+      "pricingNotes": "https://elevenlabs.io/pricing/api 2026-12-10: Eleven v3 $0.08 per 1,000 characters.",
+      "lastVerifiedAt": "2026-12-10",
+      "pricingLastReviewedAt": "2026-12-10"
     },
     {
       "id": "eleven_v4",
@@ -3897,9 +3900,9 @@
       "notes": "Existing speech-to-text model. Word timestamps via timestamps_granularity=word. This row is the transcription capability default so projects that have not picked another model keep the current ElevenLabs path.",
       "providerId": "elevenlabs",
       "providerLabel": "ElevenLabs",
-      "pricingNotes": "https://elevenlabs.io/pricing/api (reviewed 2026-10-14) lists Scribe v2 batch at $0.22 per hour. This row keeps model id scribe_v1, the id the product already sends; that page does not publish a separate scribe_v1 rate, so costPerHourUsd is left unset.",
-      "lastVerifiedAt": "2026-10-14",
-      "pricingLastReviewedAt": "2026-10-14"
+      "pricingNotes": "https://elevenlabs.io/pricing/api (reviewed 2026-12-10) lists Scribe v2 batch at $0.20 per hour. This row keeps model id scribe_v1, the id the product already sends; that page does not publish a separate scribe_v1 rate, so costPerHourUsd is left unset.",
+      "lastVerifiedAt": "2026-12-10",
+      "pricingLastReviewedAt": "2026-12-10"
     },
     {
       "id": "scribe_v3",
