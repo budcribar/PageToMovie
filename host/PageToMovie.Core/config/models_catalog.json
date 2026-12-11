@@ -3947,6 +3947,32 @@
       "pricingNotes": "REST $0.10 per hour of audio. Streaming $0.20 per hour is a different endpoint and is not called. https://docs.x.ai/developers/models/speech-to-text and https://docs.x.ai/developers/pricing (reviewed 2026-10-14).",
       "lastVerifiedAt": "2026-10-14",
       "pricingLastReviewedAt": "2026-10-14"
+    },
+    {
+      "id": "gemini-transcribe-1",
+      "displayName": "Gemini Transcribe 1",
+      "capability": "Transcription",
+      "provider": "Google",
+      "apiBase": "https://generativelanguage.googleapis.com/v1beta",
+      "endpointPath": "models/gemini-transcribe-1:generateContent",
+      "requiredEnvKeys": [
+        "GEMINI_API_KEY"
+      ],
+      "enabled": true,
+      "maxInputTokens": 1048576,
+      "maxOutputTokens": 262144,
+      "inputCostPerMillionTokens": 1.25,
+      "outputCostPerMillionTokens": 7.5,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "costPerHourUsd": 0.19,
+      "notes": "Stable recorded-audio speech-to-text, released 2026-12-10. Official model id gemini-transcribe-1. Pre-recorded audio up to 8 hours. 93 languages. Word-level timestamps. Speaker diarization up to 8 speakers (diarization limited to 15 minutes per request). Custom vocabulary up to 1,000 terms. Input token limit 1,048,576. Output token limit 262,144. Free tier exists. No Batch API, Flex, or Priority. No function calling. generateContent; word timestamps and diarization use verbatim mode. Streaming sibling gemini-transcribe-live-1 is not this row. Added as a selectable transcription option; transcription default remains scribe_v1. Sources: https://ai.google.dev/gemini-api/docs/models/gemini-transcribe-1 , https://aistudio.google.com/docs/models/gemini-transcribe-1 , https://ai.google.dev/gemini-api/docs/pricing",
+      "providerId": "gemini",
+      "providerLabel": "Google",
+      "pricingNotes": "Reviewed 2026-12-11. https://ai.google.dev/gemini-api/docs/pricing and https://ai.google.dev/gemini-api/docs/models/gemini-transcribe-1 : paid $1.25 per 1M input (audio) tokens ($0.0019/min) and $7.50 per 1M output tokens ($0.0013/min text). Blended about $0.0032/min (~$0.19/hour) at 25 audio tokens/sec and 175 text tokens/min. costPerHourUsd stores that published approximate blended hourly rate. Free tier is free of charge. No Batch, Flex, or Priority rates.",
+      "lastVerifiedAt": "2026-12-11",
+      "pricingLastReviewedAt": "2026-12-11"
     }
   ],
   "task_rankings": {
