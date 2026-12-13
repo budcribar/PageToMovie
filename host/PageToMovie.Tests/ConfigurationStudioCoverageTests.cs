@@ -164,11 +164,13 @@ public class ConfigurationStudioCoverageTests
             row.ProviderId);
 
         var models = host.Coverage.ModelsForCoverage("transcription");
-        Assert.Equal(4, models.Count);
+        Assert.Equal(5, models.Count);
         Assert.Contains(models, m =>
             string.Equals(m.Id, "scribe_v1", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(models, m =>
             string.Equals(m.Id, "scribe_v3", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(models, m =>
+            string.Equals(m.Id, "gpt-transcribe", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(models, m =>
             string.Equals(m.ProviderId, "grok", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(models, m =>

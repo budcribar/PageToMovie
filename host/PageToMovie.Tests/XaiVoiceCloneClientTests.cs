@@ -32,7 +32,7 @@ public class XaiVoiceCloneClientTests
             .Where(e => e.Provider == ModelProviderFamily.Xai)
             .ToList();
         var clone = Assert.Single(rows, e => e.IsVoiceCloneStep);
-        var speak = Assert.Single(rows, e => !e.IsVoiceCloneStep);
+        var speak = Assert.Single(rows, e => e.Id == "xai-tts");
 
         Assert.Equal("xai-custom-voices", clone.Id);
         Assert.Equal("custom-voices", clone.EndpointPath);
@@ -330,7 +330,7 @@ public class XaiVoiceCloneClientTests
 
     private static SupportedModelEntry XaiSpeak() =>
         SupportedModelCatalog.ForCapability(ModelCapability.Voice)
-            .Single(m => m.Provider == ModelProviderFamily.Xai && !m.IsVoiceCloneStep);
+            .Single(m => m.Provider == ModelProviderFamily.Xai && m.Id == "xai-tts");
 
     private static XaiVoiceCloneClient NewClient(HttpClient http) =>
         new(http, NullLogger<XaiVoiceCloneClient>.Instance);
