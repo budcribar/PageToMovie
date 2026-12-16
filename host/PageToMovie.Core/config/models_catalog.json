@@ -102,6 +102,16 @@
         "pika"
       ],
       "order": 9
+    },
+    {
+      "id": "pixverse",
+      "label": "PixVerse",
+      "aliases": [
+        "PixVerse",
+        "pixverse",
+        "Pixverse"
+      ],
+      "order": 10
     }
   ],
   "capabilities": [
@@ -1320,6 +1330,52 @@
       "pricingNotes": "Regular list prices from https://pika.art/pika-h3-flex reviewed 2026-10-30. Text, image, and keyframe generation, per output second: 480p $0.02, 768p $0.04, 1080p $0.07, 2k $0.08, 4k $0.16. videoCostPerSecondByResolution stores those text-to-video and image-to-video rates. Reference-to-video regular rates on the same page are higher and are not in the map (the schema has one per-second map): 480p $0.06, 768p $0.12, 1080p $0.15, 2k $0.16, 4k $0.20 per output second. When a video reference is used, that same reference rate is also charged per input-video second. Image and audio references are free (videoReferenceImageCost=0). Draft-to-video that finishes a 480p or 768p draft at 1080p, 2k, or 4k charges only the difference. Optional audio stems are $0.001 per second. Pika API Club members are half off from 2026-10-29 through 2026-11-05; the promo is not stored in cost fields. The dev.pika.art pricing blocks on 2026-10-30 show those half-off launch rates (text/image 480p $0.01, 768p $0.02, 1080p $0.035, 2k $0.04, 4k $0.08; reference output and video input 480p $0.03, 768p $0.06, 1080p $0.075, 2k $0.08, 4k $0.10). No extend rate: supportsVideoContinue is false. Re-checked 2026-12-10: regular per-second rates unchanged.",
       "lastVerifiedAt": "2026-12-10",
       "pricingLastReviewedAt": "2026-12-10"
+    },
+    {
+      "id": "pixverse-v7",
+      "displayName": "PixVerse V7",
+      "capability": "Video",
+      "provider": "PixVerse",
+      "apiBase": "https://app-api.pixverse.ai",
+      "endpointPath": "openapi/v2/video/fusion/generate",
+      "requiredEnvKeys": [
+        "PIXVERSE_API_KEY"
+      ],
+      "enabled": false,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": true,
+      "maxReferenceImages": 30,
+      "supportsReferenceAudios": true,
+      "maxReferenceAudios": 5,
+      "supportsVideoReview": false,
+      "minClipDurationSeconds": 3,
+      "maxClipDurationSeconds": 60,
+      "absMaxClipDurationSeconds": 60,
+      "videoCostPerSecondByResolution": {
+        "480p": 0.036,
+        "720p": 0.071,
+        "1080p": 0.142,
+        "2k": 0.267
+      },
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "1:1",
+        "2:3",
+        "3:2",
+        "21:9",
+        "auto"
+      ],
+      "defaultAspectRatio": "16:9",
+      "notes": "OPT-IN. Disabled: no PixVerse API client exists yet (no IVideoClient for providerId pixverse). Do not enable until that client exists: ModelProviderFamily has no PixVerse member, so the deserialized Provider family falls back to Xai and key checks would treat this row as xAI. Awaits a PixVerse client and PIXVERSE_API_KEY. Docs authenticate with the API-KEY header plus a unique Ai-trace-id UUID; they do not name an env var. Catalog key slot is PIXVERSE_API_KEY. Catalog id pixverse-v7 is not the wire value: generation requests send model v7 (lowercase). endpointPath is Reference-to-Video Fusion, POST https://app-api.pixverse.ai/openapi/v2/video/fusion/generate. Text-to-video is POST /openapi/v2/video/text/generate and image-to-video is POST /openapi/v2/video/img/generate. Upload an image with POST /openapi/v2/image/upload, or video and audio with POST /openapi/v2/media/upload, then pass the returned ids. V7 duration on the Fusion, text-to-video, and image-to-video model tables is an integer from 3 to 60 seconds. Audio-only Fusion may omit duration and defaults to 5. The capability map and the OpenAPI duration field blurbs say 1-60; the catalog minimum is 3 to match those model tables. Quality is 480p, 720p, 1080p, or 2k (lowercase). Text-to-video aspect ratios are 16:9, 9:16, 4:3, 3:4, 1:1, 2:3, 3:2, 21:9. Fusion also accepts auto when images or videos are attached; audio-only Fusion requires a fixed ratio. Image-to-video omits aspect_ratio and follows the uploaded image. Fusion accepts up to 30 image_references, up to 5 video_references (each clip 3-30 seconds, combined at most 30 seconds), and up to 5 audio_references (each 3-30 seconds, combined at most 30 seconds, independent of the video total). Fusion also accepts audio alone. The capability map says audio references require an image or video and are not audio alone; the Fusion spec and its audio-only example are the contract used here. The prompt cites references as @ref_name followed by a space. Docs say the model plays reference audio at its original length, so an uploaded speaker recording is that speaker's voice in the clip (voice lock via playback, not a preset roster and not generate_audio_switch). generate_audio_switch requests native output audio and does not change the per-second rate. Video Extend (POST /openapi/v2/video/extend/generate) accepts model v6 only (extension 1-15 seconds, source limit 30 seconds and 50 MB, cumulative result within 40 seconds), and the capability map marks V7 extend unsupported, so supportsVideoContinue is false. No published prompt character cap on the V7 text, image, or fusion schemas; Video Extend's 5000-character cap is v6-only and is not copied, so maxPromptLength stays unset. Sources: https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0.md , https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md , https://docs.platform.pixverse.ai/text-to-video-13016634e0.md , https://docs.platform.pixverse.ai/image-to-video-and-video-templates-13016633e0.md , https://docs.platform.pixverse.ai/video-extend-43051216e0.md , https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md . Reviewed 2026-12-16.",
+      "providerId": "pixverse",
+      "providerLabel": "PixVerse",
+      "videoReferenceImageCost": 0.0,
+      "pricingNotes": "https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0.md reviewed 2026-12-16. 225 credits = USD 1. V7 output rates are the same with or without output audio: 480p 8 credits/s = US$0.036/s, 720p 16 credits/s = US$0.071/s, 1080p 32 credits/s = US$0.142/s, 2K 60 credits/s = US$0.267/s. USD figures are the page's three-decimal rounding of credits divided by 225. videoCostPerSecondByResolution stores those output rates; the 2k key is the lowercase quality value 2k. Reference images and reference audio add no charge (videoReferenceImageCost=0). Reference-video seconds are billed: sum the actual durations of all reference videos, round that total up once to the next whole second, add the output seconds, then multiply by the output-resolution rate. That input-video charge uses the same per-second rate and is not a separate catalog field. No extend rate: Video Extend is not offered for v7, so supportsVideoContinue is false.",
+      "lastVerifiedAt": "2026-12-16",
+      "pricingLastReviewedAt": "2026-12-16"
     },
     {
       "id": "grok-imagine-video-edit",

@@ -718,8 +718,8 @@ public class SupportedModelCatalogTests
     [Fact]
     public void Other_video_models_do_not_claim_reference_audios()
     {
-        // grok-imagine-video-1.5 has its own roster test. MiniMax H3 rows opt into
-        // reference-audio voice lock without a preset roster (see MiniMax_video_rows).
+        // grok-imagine-video-1.5 has its own roster test. MiniMax H3 rows and PixVerse V7
+        // opt into reference-audio voice lock without a preset roster.
         var referenceAudioIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "grok-imagine-video-1.5",
@@ -727,6 +727,7 @@ public class SupportedModelCatalogTests
             "MiniMax-H3-Highspeed",
             "MiniMax-H3-Lite",
             "MiniMax-H3-Max",
+            "pixverse-v7",
         };
         foreach (var e in SupportedModelCatalog.ForCapability(ModelCapability.Video, enabledOnly: false))
         {
@@ -785,6 +786,55 @@ public class SupportedModelCatalogTests
         Assert.DoesNotContain(
             SupportedModelCatalog.ForCapability(ModelCapability.Video),
             e => e.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public void PixVerse_v7_row_is_a_disabled_opt_in()
+    {
+        // docs.platform.pixverse.ai pricing + Fusion / text / image / extend, reviewed 2026-12-16.
+        // Disabled until an IVideoClient exists for providerId pixverse. Provider family falls
+        // back to Xai because ModelProviderFamily has no PixVerse member.
+        var m = SupportedModelCatalog.Find("pixverse-v7", ModelCapability.Video);
+        Assert.NotNull(m);
+        Assert.False(m!.Enabled);
+        Assert.Equal("PixVerse", m.ProviderName);
+        Assert.Equal(ModelProviderFamily.Xai, m.Provider);
+        Assert.Equal("pixverse", m.ProviderId);
+        Assert.Equal("PixVerse", m.ProviderLabel);
+        Assert.Equal("https://app-api.pixverse.ai", m.ApiBase);
+        Assert.Equal("openapi/v2/video/fusion/generate", m.EndpointPath);
+        Assert.Contains("PIXVERSE_API_KEY", m.RequiredEnvKeys);
+        Assert.False(m.SupportsVideoContinue);
+        Assert.Null(m.VideoExtendCostPerSecond);
+        Assert.True(m.SupportsReferenceImages);
+        Assert.Equal(30, m.MaxReferenceImages);
+        Assert.True(m.SupportsReferenceAudios);
+        Assert.Equal(5, m.MaxReferenceAudios);
+        Assert.True(m.PresetVoices is null || m.PresetVoices.Count == 0);
+        Assert.Null(m.MaxSpeakersPerClip);
+        Assert.Null(m.MaxPromptLength);
+        Assert.Equal(3, m.MinClipDurationSeconds);
+        Assert.Equal(60, m.MaxClipDurationSeconds);
+        Assert.Equal(60, m.AbsMaxClipDurationSeconds);
+        Assert.Equal(0.0, m.VideoReferenceImageCost);
+        Assert.Equal(0.036, m.VideoCostPerSecondByResolution!["480p"]);
+        Assert.Equal(0.071, m.VideoCostPerSecondByResolution["720p"]);
+        Assert.Equal(0.142, m.VideoCostPerSecondByResolution["1080p"]);
+        Assert.Equal(0.267, m.VideoCostPerSecondByResolution["2k"]);
+        Assert.Equal(4, m.VideoCostPerSecondByResolution.Count);
+        Assert.Equal("16:9", m.DefaultAspectRatio);
+        Assert.Contains("auto", m.SupportedAspectRatios!);
+        Assert.Contains("21:9", m.SupportedAspectRatios!);
+        Assert.Contains("model v7", m.Notes, StringComparison.Ordinal);
+        Assert.Contains("no IVideoClient", m.Notes, StringComparison.Ordinal);
+        Assert.Contains("PIXVERSE_API_KEY", m.Notes, StringComparison.Ordinal);
+        Assert.True(SupportedModelCatalog.IsKnownProviderId("pixverse"));
+        Assert.Equal("PixVerse", SupportedModelCatalog.ProviderLabelFor("pixverse"));
+
+        Assert.Equal("imagine-video-1.5-extend", SupportedModelCatalog.DefaultModelIdForCapability(ModelCapability.Video));
+        Assert.DoesNotContain(
+            SupportedModelCatalog.ForCapability(ModelCapability.Video),
+            e => e.Id.Equals("pixverse-v7", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
