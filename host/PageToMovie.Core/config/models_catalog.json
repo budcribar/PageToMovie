@@ -3689,6 +3689,54 @@
       "pricingLastReviewedAt": "2026-09-28"
     },
     {
+      "id": "suno-v6-1",
+      "displayName": "Suno v6.1",
+      "capability": "Audio",
+      "provider": "Suno",
+      "apiBase": "https://api.sunoapi.org/api/v1",
+      "endpointPath": "generate",
+      "requiredEnvKeys": [
+        "SUNO_API_KEY"
+      ],
+      "enabled": true,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "maxAudioDurationSeconds": 360,
+      "notes": "Model: Suno v6.1 (official reseller enum V6_1; catalog id suno-v6-1). Provider: Suno API (sunoapi.org) \u2014 unofficial reseller. Suno help (https://help.suno.com/en/articles/15140993, edited 2026-12-14) announces v6.1 as an improvement on v6: clearer vocals and instrumentals, more consistent quality on longer songs, closer prompt adherence. v6 stays available. docs.sunoapi.org/suno-api/generate-music lists V6_1 as a current model alongside V6, V6_WILD, and V6_MINI. Custom-mode duration 10\u2013360s (maxAudioDurationSeconds 360). Lyrics 5000 characters; style 1000; negativeTags 1000 (maxPromptLength 5000 matches the Suno sibling lyrics cap). Not the Audio default.",
+      "providerId": "suno",
+      "providerLabel": "Suno API (sunoapi.org)",
+      "supportsVocals": true,
+      "maxPromptLength": 5000,
+      "pricingNotes": "https://docs.sunoapi.org/suno-api/generate-music reviewed 2026-12-16: credits-based reseller. No USD list price published for V6_1.",
+      "lastVerifiedAt": "2026-12-16",
+      "pricingLastReviewedAt": "2026-12-16"
+    },
+    {
+      "id": "suno-v6-1-wild",
+      "displayName": "Suno v6.1 Wild",
+      "capability": "Audio",
+      "provider": "Suno",
+      "apiBase": "https://api.sunoapi.org/api/v1",
+      "endpointPath": "generate",
+      "requiredEnvKeys": [
+        "SUNO_API_KEY"
+      ],
+      "enabled": true,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "maxAudioDurationSeconds": 360,
+      "notes": "Model: Suno v6.1 Wild (official reseller enum V6_1_WILD; catalog id suno-v6-1-wild). Provider: Suno API (sunoapi.org) \u2014 unofficial reseller. Same v6.1 improvements as suno-v6-1, with wider melodic variety and fringe-genre range (https://help.suno.com/en/articles/15140993, edited 2026-12-14). docs.sunoapi.org/suno-api/generate-music lists V6_1_WILD as a current model. v6 and v6-wild stay available. Custom-mode duration 10\u2013360s (maxAudioDurationSeconds 360). Lyrics 5000 characters; style 1000; negativeTags 1000 (maxPromptLength 5000 matches the Suno sibling lyrics cap). Not the Audio default.",
+      "providerId": "suno",
+      "providerLabel": "Suno API (sunoapi.org)",
+      "supportsVocals": true,
+      "maxPromptLength": 5000,
+      "pricingNotes": "https://docs.sunoapi.org/suno-api/generate-music reviewed 2026-12-16: credits-based reseller. No USD list price published for V6_1_WILD.",
+      "lastVerifiedAt": "2026-12-16",
+      "pricingLastReviewedAt": "2026-12-16"
+    },
+    {
       "id": "aimusicapi-suno",
       "displayName": "Suno (AI Music API)",
       "capability": "Audio",
@@ -3709,6 +3757,54 @@
       "maxAudioDurationSeconds": 360,
       "maxPromptLength": 3000,
       "lastVerifiedAt": "2026-10-19"
+    },
+    {
+      "id": "chirp-v6.1",
+      "displayName": "Suno v6.1 (AI Music API)",
+      "capability": "Audio",
+      "provider": "AiMusicApi",
+      "apiBase": "https://api.aimusicapi.ai/api/v1",
+      "endpointPath": "sonic/create",
+      "requiredEnvKeys": [
+        "AIMUSICAPI_API_KEY"
+      ],
+      "enabled": true,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "notes": "Model: Suno v6.1 via AI Music API. Catalog id chirp-v6.1 is the wire mv (the client sends a catalog id unchanged when it starts with chirp-). Provider: AI Music API (aimusicapi.ai) \u2014 different unofficial reseller. Create path /api/v1/sonic/create. Docs (https://docs.aimusicapi.ai/doc-2058749.md, Suno v6.1 added 2026-12-15) say use chirp-v6.1 (sonic-v6-1 is also accepted). There is no v6.1-mini. Same 14-credit cost as v6. Duration parameter 10\u2013360 s (maxAudioDurationSeconds 360). The page's prompt and tags character-limit tables still stop at sonic-v5-5, so maxPromptLength stays 3000 to match the aimusicapi-suno sibling. Not the Audio default.",
+      "providerId": "aimusicapi",
+      "providerLabel": "AI Music API (aimusicapi.ai)",
+      "supportsVocals": true,
+      "maxAudioDurationSeconds": 360,
+      "maxPromptLength": 3000,
+      "pricingNotes": "https://docs.aimusicapi.ai/doc-2058749.md reviewed 2026-12-16: chirp-v6.1 costs 14 credits per generation, the same as v6. No USD list price published.",
+      "lastVerifiedAt": "2026-12-16",
+      "pricingLastReviewedAt": "2026-12-16"
+    },
+    {
+      "id": "chirp-v6.1-wild",
+      "displayName": "Suno v6.1 Wild (AI Music API)",
+      "capability": "Audio",
+      "provider": "AiMusicApi",
+      "apiBase": "https://api.aimusicapi.ai/api/v1",
+      "endpointPath": "sonic/create",
+      "requiredEnvKeys": [
+        "AIMUSICAPI_API_KEY"
+      ],
+      "enabled": true,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "notes": "Model: Suno v6.1 Wild via AI Music API. Catalog id chirp-v6.1-wild is the wire mv (the client sends a catalog id unchanged when it starts with chirp-). Provider: AI Music API (aimusicapi.ai) \u2014 different unofficial reseller. Create path /api/v1/sonic/create. Docs (https://docs.aimusicapi.ai/doc-2058749.md, Suno v6.1 added 2026-12-15) list chirp-v6.1-wild as the experimental v6.1 output (sonic-v6-1-wild is also accepted). There is no v6.1-mini. Same 14-credit cost as v6. Duration parameter 10\u2013360 s (maxAudioDurationSeconds 360). The page's prompt and tags character-limit tables still stop at sonic-v5-5, so maxPromptLength stays 3000 to match the aimusicapi-suno sibling. Not the Audio default.",
+      "providerId": "aimusicapi",
+      "providerLabel": "AI Music API (aimusicapi.ai)",
+      "supportsVocals": true,
+      "maxAudioDurationSeconds": 360,
+      "maxPromptLength": 3000,
+      "pricingNotes": "https://docs.aimusicapi.ai/doc-2058749.md reviewed 2026-12-16: chirp-v6.1-wild costs 14 credits per generation, the same as v6. No USD list price published.",
+      "lastVerifiedAt": "2026-12-16",
+      "pricingLastReviewedAt": "2026-12-16"
     },
     {
       "id": "elevenlabs-music",
@@ -3759,6 +3855,32 @@
       "pricingNotes": "https://ai.google.dev/gemini-api/docs/pricing and https://ai.google.dev/gemini-api/docs/models/lyria-3.5 reviewed 2026-12-13: $0.08 per song (full song). Paid tier only. No per-song catalog cost field, so the rate is recorded here. Free tier is not available.",
       "lastVerifiedAt": "2026-12-13",
       "pricingLastReviewedAt": "2026-12-13"
+    },
+    {
+      "id": "lyria-4",
+      "displayName": "Lyria 4",
+      "capability": "Audio",
+      "provider": "Google",
+      "apiBase": "https://generativelanguage.googleapis.com/v1beta",
+      "endpointPath": "interactions",
+      "requiredEnvKeys": [
+        "GEMINI_API_KEY"
+      ],
+      "enabled": true,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "maxAudioDurationSeconds": 300,
+      "maxInputTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "maxPromptLength": 1048576,
+      "notes": "Google music generation and editing. Official model id lyria-4. Generally available on the paid tier as of the 2026-12-15 Gemini API changelog. Interactions API (client.interactions.create) and generateContent; requires API version v1beta (apiBase is already v1beta). Inputs text and purely instrumental audio references (WAV or MP3, 3-second minimum, up to about 5 minutes uploaded, about a 30-second style window). No vocal uploads and no image inputs, so supportsReferenceImages is false. Output 48 kHz stereo, default 192 kbps MP3, opt-in 48 kHz WAV, plus a labeled song plan and lyrics. Vocals are supported as generated song output; instrumental-only is a prompt choice. Multi-turn editing (extend, inpaint, cover, lyric edit, single-stem edits) uses previous_interaction_id on the Interactions API or Part.thought_signature on generateContent. Every output carries SynthID and C2PA. Input token limit 1,048,576 and output token limit 65,536. No character cap is published, so maxPromptLength stores the input token limit. Duration is prompt-guided, roughly 45 seconds to 5 minutes (maxAudioDurationSeconds 300), not a duration parameter. Not the Audio default. lyria-3.5 stays enabled. The audio router sends any provider other than Suno, AI Music API, and ElevenLabs to Fal, so selecting this row posts lyria-4 to Fal until a Google music client exists. Sources: https://ai.google.dev/gemini-api/docs/changelog , https://ai.google.dev/gemini-api/docs/models/lyria-4",
+      "providerId": "gemini",
+      "providerLabel": "Google",
+      "supportsVocals": true,
+      "pricingNotes": "https://ai.google.dev/gemini-api/docs/models/lyria-4 and https://ai.google.dev/gemini-api/docs/changelog reviewed 2026-12-16: $0.10 per request, including each edit turn. Paid tier only. No per-request catalog cost field, so the rate is recorded here. Free tier is not available.",
+      "lastVerifiedAt": "2026-12-16",
+      "pricingLastReviewedAt": "2026-12-16"
     },
     {
       "id": "eleven_multilingual_v2",
@@ -4116,6 +4238,30 @@
       "costPerMinuteUsd": 8.0,
       "pricingNotes": "fal.ai sync-lipsync/v3 2026-08-15: $8/minute of output video. fal.ai/models/fal-ai/sync-lipsync/v3 2026-10-14: $8 per minute. Unchanged.",
       "pricingLastReviewedAt": "2026-10-14"
+    },
+    {
+      "id": "descript/lipsync/v2.5",
+      "displayName": "Descript Lip Sync v2.5 (Fal.ai)",
+      "capability": "LipSync",
+      "provider": "Fal",
+      "apiBase": "https://queue.fal.run",
+      "endpointPath": "descript/lipsync/v2.5",
+      "requiredEnvKeys": [
+        "FAL_API_KEY",
+        "FAL_KEY"
+      ],
+      "enabled": true,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "notes": "Descript Lip Sync v2.5 on Fal.ai (fal.ai/models/descript/lipsync/v2.5). Synchronizes the mouth movements of a single visible speaker in a video to replacement speech audio. Input: video_url and audio_url (URL or data URI), optional sync_mode (cut_off, loop, bounce, silence, remap; model default silence) when the two durations differ. Output: video.url (MP4 at 24 fps, source frame size) and duration_seconds. Output length must run from 0.54 s to 600 s or the request is rejected and not billed. $0.08 per second of output video (30 s = $2.40, about $4.80 per minute). Not the LipSync default; the default stays fal-ai/sync-lipsync/v2/pro.",
+      "providerId": "fal",
+      "providerLabel": "Fal.ai",
+      "maxPromptLength": 1000,
+      "lastVerifiedAt": "2026-12-16",
+      "costPerMinuteUsd": 4.8,
+      "pricingNotes": "https://fal.ai/models/descript/lipsync/v2.5 reviewed 2026-12-16: $0.08 per second of output video. 30 seconds costs $2.40. costPerMinuteUsd=4.8.",
+      "pricingLastReviewedAt": "2026-12-16"
     },
     {
       "id": "scribe_v1",
