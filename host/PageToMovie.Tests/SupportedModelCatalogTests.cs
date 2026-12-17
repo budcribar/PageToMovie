@@ -739,20 +739,30 @@ public class SupportedModelCatalogTests
         }
     }
 
+    // platform.minimax.io/docs/guides/video-generation (reviewed 2026-12-17):
+    // prompt length ≤ 50,000 for MiniMax-H3-Max, ≤ 7,000 for the other rows.
+    // platform.minimax.io/docs/pricing/overview H3 Series Extended Models:
+    // MiniMax-H3-Max 1080P $0.16/s; MiniMax-H3 480P is RunningHub at $0.038/s
+    // (request model=MiniMax-H3 and resolution=480P; no separate catalog row).
+    // platform.minimax.io/docs/api-reference/video-generation-v2-create:
+    // H3-Max 480P/768P/1080P; H3 480P/768P/2K.
     [Theory]
-    [InlineData("MiniMax-H3-Max", 5, 0.05, 0.08, 0.074, "480p", "768p", "adaptive")]
-    [InlineData("MiniMax-H3", 4, 0.08, 0.13, 0.04, "768p", "2k", "adaptive")]
-    [InlineData("MiniMax-H3-Highspeed", 4, 0.04, 0.06, 0.03, "480p", "768p", "adaptive")]
-    [InlineData("MiniMax-H3-Lite", 4, 0.025, 0.04, 0.02, "480p", "768p", "16:9")]
+    [InlineData("MiniMax-H3-Max", 5, 50000, 0.074, "adaptive", "480p", 0.05, "768p", 0.08, "1080p", 0.16)]
+    [InlineData("MiniMax-H3", 4, 7000, 0.04, "adaptive", "480p", 0.038, "768p", 0.08, "2k", 0.13)]
+    [InlineData("MiniMax-H3-Highspeed", 4, 7000, 0.03, "adaptive", "480p", 0.04, "768p", 0.06, null, 0.0)]
+    [InlineData("MiniMax-H3-Lite", 4, 7000, 0.02, "16:9", "480p", 0.025, "768p", 0.04, null, 0.0)]
     public void MiniMax_video_rows_are_disabled_opt_ins(
         string id,
         int minSeconds,
-        double firstRate,
-        double secondRate,
+        int maxPromptLength,
         double extraImageRate,
+        string defaultAspectRatio,
         string firstResolution,
+        double firstRate,
         string secondResolution,
-        string defaultAspectRatio)
+        double secondRate,
+        string? thirdResolution,
+        double thirdRate)
     {
         var m = SupportedModelCatalog.Find(id, ModelCapability.Video);
         Assert.NotNull(m);
@@ -770,11 +780,20 @@ public class SupportedModelCatalogTests
         Assert.Equal(minSeconds, m.MinClipDurationSeconds);
         Assert.Equal(15, m.MaxClipDurationSeconds);
         Assert.Equal(15, m.AbsMaxClipDurationSeconds);
-        Assert.Equal(7000, m.MaxPromptLength);
+        Assert.Equal(maxPromptLength, m.MaxPromptLength);
         Assert.Equal(extraImageRate, m.VideoReferenceImageCost);
-        Assert.Equal(firstRate, m.VideoCostPerSecondByResolution![firstResolution]);
-        Assert.Equal(secondRate, m.VideoCostPerSecondByResolution[secondResolution]);
-        Assert.Equal(2, m.VideoCostPerSecondByResolution.Count);
+        var rates = m.VideoCostPerSecondByResolution!;
+        Assert.Equal(firstRate, rates[firstResolution]);
+        Assert.Equal(secondRate, rates[secondResolution]);
+        if (thirdResolution is null)
+        {
+            Assert.Equal(2, rates.Count);
+        }
+        else
+        {
+            Assert.Equal(thirdRate, rates[thirdResolution]);
+            Assert.Equal(3, rates.Count);
+        }
         Assert.Contains(defaultAspectRatio, m.SupportedAspectRatios!);
         Assert.Equal(defaultAspectRatio, m.DefaultAspectRatio);
         if (defaultAspectRatio != "adaptive")
