@@ -2281,6 +2281,31 @@
       "defaultAspectRatio": "auto"
     },
     {
+      "id": "meta/muse-image-2",
+      "displayName": "Muse Image 2 (Meta, Fal.ai)",
+      "capability": "Image",
+      "provider": "Fal",
+      "apiBase": "https://queue.fal.run",
+      "endpointPath": "meta/muse-image-2",
+      "requiredEnvKeys": [
+        "FAL_API_KEY",
+        "FAL_KEY"
+      ],
+      "enabled": true,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "imageCostPerImage": 0.01,
+      "notes": "Meta Muse Image 2 on Fal (meta/muse-image-2). Text-to-image. prompt is required. image_size is a preset (square_hd, square, portrait_4_3, portrait_16_9, landscape_4_3, landscape_16_9) or {width, height}: each side is rounded up to a multiple of 16, total pixels 262,144 to 4,608,000, aspect 1:4 to 4:1, and image_size takes precedence over aspect_ratio. aspect_ratio is any \"width:height\" between 1:4 and 4:1; when image_size is omitted the image is rendered at about 2.4 megapixels. num_images is 1 to 10 (default 1). output_format is jpeg, png, or webp (default webp). Output is images[].url. Documented sync endpoint is POST https://fal.run/meta/muse-image-2. FalImageClient posts to https://fal.run/{model id} with prompt, image_size, num_images, and enable_safety_checker, and does not read apiBase or endpointPath. The image_size strings it sends (16:9, 9:16, 4:3, 3:4, and the fallback map to landscape_16_9, portrait_16_9, landscape_4_3, portrait_4_3, square_hd) are in this preset enum, and it reads images[].url, so text-to-image generation matches this endpoint. enable_safety_checker is not in the Muse schema; Fal normally ignores unknown fields. num_images is clamped to 4 by the client (the schema allows 1 to 10). The client does not send aspect_ratio or output_format. aspect_ratio is free-form, not a discrete enum, so supportedAspectRatios stays unset. No prompt maxLength is published, so maxPromptLength 1000 is the planning bound other Fal image rows use. This text-to-image schema has no image input, so maxReferenceImages is 0 and supportsReferenceImages is false. The separate edit endpoint meta/muse-image-2/edit takes 1 to 10 image_urls at the same $0.01 per image. FalImageClient.EditVariantsAsync drops reference images and re-posts this text-to-image body, so it never calls the edit path. Not the Image default; the default stays grok-imagine-image-2.0. Sources: https://fal.ai/models/meta/muse-image-2/llms.txt , https://fal.ai/models/meta/muse-image-2/edit/llms.txt . Reviewed 2026-12-18.",
+      "providerId": "fal",
+      "providerLabel": "Fal.ai",
+      "maxReferenceImages": 0,
+      "maxPromptLength": 1000,
+      "pricingNotes": "https://fal.ai/models/meta/muse-image-2/llms.txt and https://fal.ai/models/meta/muse-image-2/edit/llms.txt reviewed 2026-12-18: $0.01 per generated image for both text-to-image and the separate edit endpoint. imageCostPerImage=0.01.",
+      "lastVerifiedAt": "2026-12-18",
+      "pricingLastReviewedAt": "2026-12-18"
+    },
+    {
       "id": "gpt-image-2.5-sunburst",
       "displayName": "GPT-Image-2.5 Sunburst",
       "capability": "Image",
@@ -4318,6 +4343,28 @@
       "costPerMinuteUsd": 4.8,
       "pricingNotes": "https://fal.ai/models/descript/lipsync/v2.5 reviewed 2026-12-16: $0.08 per second of output video. 30 seconds costs $2.40. costPerMinuteUsd=4.8.",
       "pricingLastReviewedAt": "2026-12-16"
+    },
+    {
+      "id": "eleven_lipsync_v1",
+      "displayName": "ElevenLabs Lipsync",
+      "capability": "LipSync",
+      "provider": "ElevenLabs",
+      "apiBase": "https://api.elevenlabs.io/v1",
+      "endpointPath": "lipsync",
+      "requiredEnvKeys": [
+        "ElevenLabs_API_KEY"
+      ],
+      "enabled": false,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "costPerMinuteUsd": 3.30,
+      "notes": "OPT-IN. Disabled: the app's only lip-sync client is FalLipSyncClient, which posts Fal queue JSON (video_url, audio_url, sync_mode) with the Fal key to the catalog endpointPath and polls the Fal queue. There is no ElevenLabs lipsync client. Do not enable until that client exists: selecting this row would submit endpointPath lipsync to Fal's queue, not POST https://api.elevenlabs.io/v1/lipsync. Official model id eleven_lipsync_v1. Create is multipart/form-data: video_file or video_url (not both), optional audio_file or audio_url (at most one; omitted uses the video's own audio), optional model_id defaulting to eleven_lipsync_v1. Returns lipsync_id. Poll until status is completed; the output is outputs.synced_video (MP4). Video up to 60 minutes and 3 GiB. Videos above 1080p up to 15 minutes. Output keeps the source resolution, up to 4K. Existing video only, not still images. No realtime. Async job (returns before the media is ready). Works on the video's own audio or a replacement track. Multi-speaker is supported. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan. The create endpoint has no prompt, so maxPromptLength stays unset. Not the LipSync default; the default stays fal-ai/sync-lipsync/v2/pro. Sources: https://elevenlabs.io/docs/api-reference/lipsync/create , https://elevenlabs.io/docs/overview/models , https://elevenlabs.io/pricing/api . Reviewed 2026-12-18.",
+      "providerId": "elevenlabs",
+      "providerLabel": "ElevenLabs",
+      "pricingNotes": "https://elevenlabs.io/pricing/api reviewed 2026-12-18, Eleven Lipsync (marked New): $3.30 per minute up to 1080p (videos up to 60 minutes). 4K starting at $4.95 per minute (videos up to 15 minutes). costPerMinuteUsd=3.30 is the up-to-1080p rate. The schema has no per-resolution lip-sync cost field, so the 4K rate is not stored. Prices exclude taxes.",
+      "lastVerifiedAt": "2026-12-18",
+      "pricingLastReviewedAt": "2026-12-18"
     },
     {
       "id": "scribe_v1",
