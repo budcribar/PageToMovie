@@ -2946,6 +2946,31 @@
       "pricingLastReviewedAt": "2026-11-13"
     },
     {
+      "id": "gemini-helium",
+      "displayName": "Gemini Helium",
+      "capability": "Chat",
+      "provider": "Google",
+      "apiBase": "https://generativelanguage.googleapis.com/v1beta",
+      "endpointPath": "models/gemini-helium:generateContent",
+      "requiredEnvKeys": [
+        "GEMINI_API_KEY"
+      ],
+      "enabled": true,
+      "maxInputTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "inputCostPerMillionTokens": 1.5,
+      "outputCostPerMillionTokens": 7.5,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": true,
+      "notes": "GA 2026-12-18. Succeeds gemini-4-hydrogen; gemini-4-hydrogen and other Gemini rows stay. Wired via GeminiChatClient (endpoint models/gemini-helium:generateContent). Available on the free and paid tiers via both the Interactions API and generateContent. Flat $1.50 input / $7.50 output per 1M tokens (output includes thinking tokens). Free tier available. Unified context 1,048,576. Synchronous max output 65,536; long decode up to 1,048,576 shared (maxOutputTokens stores the synchronous default). Thinking supported: minimal, low, medium, high (default high), and xhigh. Inputs text/image/video/audio/documents, output text only. Agentic video understanding supported; default \"auto\" video processing. No audio generation, no image generation, no Live API. Implicit caching only; explicit context caching is not supported. GeminiChatClient sends thinkingConfig.thinkingLevel of low, medium, or high only when a reasoning effort is set (never thinking_budget, MINIMAL, or xhigh — efforts above high map to high) and always sends temperature. No explicit context cache is requested. Sources: https://ai.google.dev/gemini-api/docs/changelog , https://ai.google.dev/gemini-api/docs/models/gemini-helium .",
+      "providerId": "gemini",
+      "providerLabel": "Google",
+      "pricingNotes": "Reviewed 2026-12-19. https://ai.google.dev/gemini-api/docs/models/gemini-helium , https://ai.google.dev/gemini-api/docs/changelog : paid tier $1.50 input / $7.50 output per 1M tokens (output includes thinking tokens). Free tier is free of charge for input, output, and context caching. Cached input $0.075 per 1M (implicit caching only; explicit context caching is not supported). Context 1,048,576. Synchronous max output 65,536; long decode up to 1,048,576 is noted only and is not stored in maxOutputTokens.",
+      "lastVerifiedAt": "2026-12-19",
+      "pricingLastReviewedAt": "2026-12-19"
+    },
+    {
       "id": "gemini-4-neon",
       "displayName": "Gemini 4 Neon",
       "capability": "Chat",
@@ -3471,6 +3496,31 @@
       "pricingNotes": "Same token rates as chat sibling (reviewed 2026-11-13). https://aistudio.google.com/docs/pricing , https://aistudio.google.com/docs/models/gemini-4-hydrogen : $1.50 input / $7.50 output per 1M tokens (output includes thinking). Free tier available. No intro-price change. Cached input $0.075 per 1M (implicit caching only). Context 1,048,576. Synchronous max output 65,536.",
       "lastVerifiedAt": "2026-11-13",
       "pricingLastReviewedAt": "2026-11-13"
+    },
+    {
+      "id": "gemini-helium",
+      "displayName": "Gemini Helium (vision)",
+      "capability": "Vision",
+      "provider": "Google",
+      "apiBase": "https://generativelanguage.googleapis.com/v1beta",
+      "endpointPath": "models/gemini-helium:generateContent",
+      "requiredEnvKeys": [
+        "GEMINI_API_KEY"
+      ],
+      "enabled": true,
+      "maxInputTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "inputCostPerMillionTokens": 1.5,
+      "outputCostPerMillionTokens": 7.5,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": true,
+      "notes": "GA 2026-12-18. Succeeds gemini-4-hydrogen; gemini-4-hydrogen and other Gemini rows stay. Same id as chat sibling (Chat↔Vision overlap). Wired for clip/frame review via MultiProviderVisionClient (OCR/cast-classify stay Grok-only). Endpoint models/gemini-helium:generateContent. Available on the free and paid tiers via both the Interactions API and generateContent. Inputs text/image/video/audio/documents, output text only. Thinking supported: minimal, low, medium, high (default high), and xhigh. Synchronous max output 65,536; long decode up to 1,048,576 shared. Agentic video understanding supported; default \"auto\" video processing. Implicit caching only (explicit context caching is not supported). No audio generation, no image generation, no Live API. Free tier available; flat $1.50 input / $7.50 output per 1M tokens (output includes thinking). CompleteWithImagesAsync sends temperature only and does not send thinking_budget, thinkingLevel MINIMAL or xhigh, or an explicit context cache. Sources: https://ai.google.dev/gemini-api/docs/changelog , https://ai.google.dev/gemini-api/docs/models/gemini-helium .",
+      "providerId": "gemini",
+      "providerLabel": "Google",
+      "pricingNotes": "Same token rates as chat sibling (reviewed 2026-12-19). https://ai.google.dev/gemini-api/docs/models/gemini-helium , https://ai.google.dev/gemini-api/docs/changelog : $1.50 input / $7.50 output per 1M tokens (output includes thinking). Free tier available. Cached input $0.075 per 1M (implicit caching only). Context 1,048,576. Synchronous max output 65,536.",
+      "lastVerifiedAt": "2026-12-19",
+      "pricingLastReviewedAt": "2026-12-19"
     },
     {
       "id": "gemini-4-neon",
