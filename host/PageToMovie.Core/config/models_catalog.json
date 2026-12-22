@@ -2570,6 +2570,31 @@
       "pricingLastReviewedAt": "2026-09-29"
     },
     {
+      "id": "claude-sonnet-5-6",
+      "displayName": "Claude Sonnet 5.6",
+      "capability": "Chat",
+      "provider": "Anthropic",
+      "apiBase": "https://api.anthropic.com/v1",
+      "endpointPath": "messages",
+      "requiredEnvKeys": [
+        "ANTHROPIC_API_KEY"
+      ],
+      "enabled": true,
+      "maxInputTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "inputCostPerMillionTokens": 2.0,
+      "outputCostPerMillionTokens": 10.0,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "notes": "GA 2026-12-21 (dateless Claude API id claude-sonnet-5-6). Newer successor to claude-sonnet-5-5; the 5.5 Chat row stays (still Active). Wired via AnthropicChatClient like siblings. Text and images → text; adaptive thinking always on; default effort medium. Context 1M; max output 128k. Knowledge cutoff Oct 2026. Retirement not sooner than 2027-12-21. Official docs: omit temperature, top_p, and top_k. On API versions before 2026-10-21 a non-default sampling value (or temperature and top_p together) returns 400. AnthropicChatClient sends temperature 0.2 on Chat calls that omit reasoningEffort (header anthropic-version 2023-06-01) and retries without temperature only when the 400 body contains both \"temperature\" and \"deprecated\"; catalog-only cannot change that. Sources: https://platform.claude.com/docs/en/about-claude/models/overview , https://platform.claude.com/docs/en/models/sonnet-5-6/overview , https://platform.claude.com/docs/en/about-claude/pricing , https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide .",
+      "providerId": "anthropic",
+      "providerLabel": "Anthropic",
+      "pricingNotes": "Reviewed 2026-12-22. https://platform.claude.com/docs/en/about-claude/models/overview , https://platform.claude.com/docs/en/models/sonnet-5-6/overview , https://platform.claude.com/docs/en/about-claude/pricing : $2 input / $10 output per 1M (same as Sonnet 5.5). Cache: 5m write $2.50/MTok, 1h write $4/MTok, cache read $0.10/MTok. Batch API 50% off input and output. Catalog cost fields store the base $2 / $10 rates. 1M context, 128k max out. Released 2026-12-21.",
+      "lastVerifiedAt": "2026-12-22",
+      "pricingLastReviewedAt": "2026-12-22"
+    },
+    {
       "id": "claude-opus-5",
       "displayName": "Claude Opus 5",
       "capability": "Chat",
@@ -2617,6 +2642,31 @@
       "pricingNotes": "docs.anthropic.com / platform.claude.com Opus 5.5 2026-09-23: $4 input / $20 output per 1M. 1M ctx, 128k max out. Adaptive thinking always on; default effort medium. Released 2026-09-22.",
       "lastVerifiedAt": "2026-09-23",
       "pricingLastReviewedAt": "2026-09-23"
+    },
+    {
+      "id": "claude-opus-5-6",
+      "displayName": "Claude Opus 5.6",
+      "capability": "Chat",
+      "provider": "Anthropic",
+      "apiBase": "https://api.anthropic.com/v1",
+      "endpointPath": "messages",
+      "requiredEnvKeys": [
+        "ANTHROPIC_API_KEY"
+      ],
+      "enabled": true,
+      "maxInputTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "inputCostPerMillionTokens": 4.0,
+      "outputCostPerMillionTokens": 20.0,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "notes": "GA 2026-12-21 (dateless Claude API id claude-opus-5-6). Newer successor to claude-opus-5-5; the 5.5 Chat row stays (still Active). Wired via AnthropicChatClient like siblings. Text and images → text; adaptive thinking always on; default effort medium. Context 1M; max output 128k. Knowledge cutoff Oct 2026. Retirement not sooner than 2027-12-21. Requires 30-day data retention unless the org is eligible for zero data retention (otherwise 400). Fast mode up to 2.5x faster at $8/$40. Official docs: omit temperature, top_p, and top_k (sampling params can return 400, even at the default value). AnthropicChatClient sends temperature 0.2 on Chat calls that omit reasoningEffort (header anthropic-version 2023-06-01) and retries without temperature only when the 400 body contains both \"temperature\" and \"deprecated\"; catalog-only cannot change that. Sources: https://platform.claude.com/docs/en/about-claude/models/overview , https://platform.claude.com/docs/en/models/opus-5-6/overview , https://platform.claude.com/docs/en/about-claude/pricing , https://www.anthropic.com/news , https://platform.claude.com/docs/en/models/opus-5-6/migration-guide .",
+      "providerId": "anthropic",
+      "providerLabel": "Anthropic",
+      "pricingNotes": "Reviewed 2026-12-22. https://platform.claude.com/docs/en/about-claude/models/overview , https://platform.claude.com/docs/en/models/opus-5-6/overview , https://platform.claude.com/docs/en/about-claude/pricing , https://www.anthropic.com/news : $4 input / $20 output per 1M (same as Opus 5.5). Cache: 5m write $5/MTok, 1h write $8/MTok, cache read $0.20/MTok. Batch API 50% off input and output. Fast mode $8 input / $40 output per 1M. Catalog cost fields store the base $4 / $20 rates. 1M context, 128k max out. Released 2026-12-21.",
+      "lastVerifiedAt": "2026-12-22",
+      "pricingLastReviewedAt": "2026-12-22"
     },
     {
       "id": "claude-fable-5",
@@ -3219,6 +3269,31 @@
       "pricingNotes": "Same token rates as chat sibling (released 2026-09-28; reviewed 2026-09-29): $2 / $10 per 1M. 1M context, 128k max out (sync). Sources: https://www.anthropic.com/claude-sonnet-5-5 , https://platform.claude.com/docs/en/models/sonnet-5-5/overview , https://docs.anthropic.com/en/docs/about-claude/models/overview .",
       "lastVerifiedAt": "2026-09-29",
       "pricingLastReviewedAt": "2026-09-29"
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "displayName": "Claude Sonnet 5.6 (vision)",
+      "capability": "Vision",
+      "provider": "Anthropic",
+      "apiBase": "https://api.anthropic.com/v1",
+      "endpointPath": "messages",
+      "requiredEnvKeys": [
+        "ANTHROPIC_API_KEY"
+      ],
+      "enabled": true,
+      "maxInputTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "inputCostPerMillionTokens": 2.0,
+      "outputCostPerMillionTokens": 10.0,
+      "supportsVideoContinue": false,
+      "supportsReferenceImages": false,
+      "supportsVideoReview": false,
+      "notes": "GA 2026-12-21. Newer successor to claude-sonnet-5-5; the 5.5 Vision row stays (still Active). Wired for clip/frame review via MultiProviderVisionClient (OCR/cast-classify stay Grok-only). Same id as chat sibling (Chat↔Vision overlap). Text and images → text; adaptive thinking always on; default effort medium. Context 1M; max output 128k. Knowledge cutoff Oct 2026. Retirement not sooner than 2027-12-21. Official docs: omit temperature, top_p, and top_k. AnthropicChatClient.CompleteWithImagesAsync does not send sampling parameters. Sources: https://platform.claude.com/docs/en/about-claude/models/overview , https://platform.claude.com/docs/en/models/sonnet-5-6/overview , https://platform.claude.com/docs/en/about-claude/pricing , https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide .",
+      "providerId": "anthropic",
+      "providerLabel": "Anthropic",
+      "pricingNotes": "Same token rates as chat sibling (reviewed 2026-12-22): $2 input / $10 output per 1M. https://platform.claude.com/docs/en/about-claude/models/overview , https://platform.claude.com/docs/en/models/sonnet-5-6/overview , https://platform.claude.com/docs/en/about-claude/pricing . Cache read $0.10 per 1M; batch 50% off. 1M context, 128k max out. Released 2026-12-21.",
+      "lastVerifiedAt": "2026-12-22",
+      "pricingLastReviewedAt": "2026-12-22"
     },
     {
       "id": "claude-fable-5",
